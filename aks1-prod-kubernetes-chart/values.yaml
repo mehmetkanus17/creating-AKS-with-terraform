@@ -1,0 +1,102 @@
+# manager uygulaması için values değerler
+manager:
+  container:
+    image: "ghcr.io/xxxxxxxx/frontend/manager-prod:latest"
+  ingress:
+    host: "manager.xxxxxxxx.com"
+
+# proxy uygulaması için values değerler
+proxy:
+  container:
+    image: "ghcr.io/xxxxxxxx/frontend/proxy-prod:latest"
+  service:
+    annotations:
+      azureLoadBalancerIp: "changeMe"
+
+# app uygulaması için values değerler
+app:
+  container:
+    image: "ghcr.io/xxxxxxxx/frontend/app-prod:latest"
+    env:
+      value: "manager.xxxxxxxx.com"
+  ingress:
+    ingressClassName: "nginx"
+    host: "app.xxxxxxxx.com"
+
+# block-storage template/directory
+# PV ve PVC konfigürasyonları için ortak parametreler
+common:
+  # azure provider'da uygun disk sınıfı seçilecek.
+  storageClassName: "managed-premium"
+  # prod cluster için 32Gi, stage cluster için 8Gi olarak belirlenecek.
+  storage: "32Gi"
+  # annotations'larda, azure ve diğer cloud provider için docs'a bakılacak
+  annotations:
+    provisioned: "disk.csi.azure.com"
+  persistentVolumeReclaimPolicy: "Retain"
+  driver: "disk.csi.azure.com"
+  volumeAttributes:
+  fsType: "ext4"
+
+blockStorage:
+  pvClickhouse:
+    volumeHandle: "/subscriptions/ddf05ef9-0b0a-4ae8-913a-5b11691ed694/resourceGroups/MC_rg-aks1_aks1_eastus/providers/Microsoft.Compute/disks/pv-clickhouse"
+
+  pvMongodb:
+    volumeHandle: "/subscriptions/ddf05ef9-0b0a-4ae8-913a-5b11691ed694/resourceGroups/MC_rg-aks1_aks1_eastus/providers/Microsoft.Compute/disks/pv-mongodb"
+
+  pvRedisMasterRatelimit:
+    volumeHandle: "/subscriptions/ddf05ef9-0b0a-4ae8-913a-5b11691ed694/resourceGroups/MC_rg-aks1_aks1_eastus/providers/Microsoft.Compute/disks/pv-redis-master-ratelimit"
+
+  pvRedisMaster:
+    volumeHandle: "/subscriptions/ddf05ef9-0b0a-4ae8-913a-5b11691ed694/resourceGroups/MC_rg-aks1_aks1_eastus/providers/Microsoft.Compute/disks/pv-redis-master"
+
+  pvRedisReplicaRatelimit:
+    volumeHandle: "/subscriptions/ddf05ef9-0b0a-4ae8-913a-5b11691ed694/resourceGroups/MC_rg-aks1_aks1_eastus/providers/Microsoft.Compute/disks/pv-redis-replica-ratelimit"
+
+  pvRedisReplica:
+    volumeHandle: "/subscriptions/ddf05ef9-0b0a-4ae8-913a-5b11691ed694/resourceGroups/MC_rg-aks1_aks1_eastus/providers/Microsoft.Compute/disks/pv-redis-replica"
+
+persistentVolumeClaims:
+  pvcClickhouse:
+    namespace: "clickhouse"
+    volumeName: "pv-clickhouse"
+
+  pvcMongodb:
+    namespace: "mongodb"
+    volumeName: "pv-mongodb"
+
+  pvcRedisMasterRatelimit:
+    namespace: "redis"
+    volumeName: "pv-redis-master-ratelimit"
+
+  pvcRedisMaster:
+    namespace: "redis"
+    volumeName: "pv-redis-master"
+
+  pvcRedisReplicaRatelimit:
+    namespace: "redis"
+    volumeName: "pv-redis-replica-ratelimit"
+
+  pvcRedisReplica:
+    namespace: "redis"
+    volumeName: "pv-redis-replica"
+
+# csi-azurefile for data volume
+dataVolume:
+  pvc:
+    name: "main-efs"
+    namespace: "default"
+    storageClassName: "azurefile"
+    storage: "8Gi"
+
+# cluster issuer parameters
+email: "info@xxxxxxxx.com"
+ingress:
+  class: "nginx"
+
+# grafana ingress yaml file parameter
+grafana:
+  host: "grafana.xxxxxxxx.com"
+
+

@@ -1,0 +1,29 @@
+xxxxxxxx Helm Chart Kurulumu Başarıyla Tamamlandı!
+==============================================
+
+xxxxxxxx uygulamanız başarıyla kuruldu. Aşağıda, kurulumunuzu doğrulamak ve uygulamanızla etkileşim kurmak için kullanabileceğiniz bazı yararlı bilgiler ve komutlar bulunmaktadır.
+
+1. Uygulama Durumunu Kontrol Etme:
+----------------------------------
+Kurulumun durumunu kontrol etmek için aşağıdaki komutu çalıştırabilirsiniz:
+  kubectl get pods -n <namespace>
+
+2. Servis Detaylarını Görüntüleme:
+---------------------------------
+Uygulamanızın servis detaylarını öğrenmek için şu komutu kullanın:
+  kubectl get svc -n <namespace>
+
+3. Günlükleri İzleme:
+---------------------
+Belirli bir pod'un günlüklerini görmek için aşağıdaki komutu çalıştırabilirsiniz:
+  kubectl logs -f <pod-ismi> -n <namespace>
+
+4. Persistent Volume (Kalıcı Hacim) Durumu:
+-------------------------------------------
+Kalıcı hacimlerin durumunu kontrol etmek için:
+  kubectl get pv -n <namespace>
+  kubectl get pvc -n <namespace>
+
+Daha fazla bilgi ve yardım için lütfen dökümantasyonumuza göz atın veya destek ekibimizle iletişime geçin.
+
+xxxxxxxx kullanarak verimliliğinizi artırdığınız için teşekkür ederiz!
